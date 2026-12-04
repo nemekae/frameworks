@@ -1,0 +1,49 @@
+body {
+    margin: 0;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 10px;
+    margin-bottom: 7px;
+    border: 1px solid #5f9341;
+}
+
+.btn {
+    color: white;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#input-btn {
+    background-color: #5f9341;
+    border: 1px solid #5f9341;
+}
+
+#tab-btn {
+    background-color: blue;
+    border: 1px solid blue;
+}
+
+#delete-btn {
+    background-color: red;
+    border: 1px solid red;
+}
+
+ul {
+    margin-top: 20px;
+    list-style: none;
+    padding-left: 0;
+}
+
+li {
+    margin-top: 5px;
+}
+
+li a {
+    color: #5f9341;
+}
