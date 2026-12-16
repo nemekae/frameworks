@@ -1,0 +1,84 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: #f55a5a;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  height: 55px;
+}
+
+header img {
+  width: 30px;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.entry {
+  display: flex;
+  /* flex-direction: column; */
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+}
+
+.entry-image {
+  width: 125px;
+  height: 168px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.entry-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-location span.country {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    margin-right: 12px;
+}
+
+.entry-location a {
+    color: #2B283A;
+    font-size: 0.7rem;
+}
+
+.entry-location a:visited {
+    color: #918E9B;
+}
+
+.entry-content h2.entry-title {
+    margin-top: 7px;
+    margin-bottom: 17px;
+}
+
+.entry-content p.trip-dates {
+    font-weight: bold;
+}
+
+.entry-content p.entry-text {
+    line-height: 1.5;
+    font-size: 0.8rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}

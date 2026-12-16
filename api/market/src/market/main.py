@@ -1,7 +1,7 @@
 from importlib import import_module
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status  # pyright: ignore[reportMissingImports]  # type: ignore[import-not-found]
 
 try:
     add_scalar_reference = import_module("scalar_fastapi").add_scalar_reference
@@ -9,63 +9,14 @@ except ImportError:
     add_scalar_reference = None
 
 # Import the validation Schema
-from .schemas import Shipment, ShipmentCreate, ShipmentRead, ShipmentStatus, ShipmentUpdate
+from .schemas import BaseShipment, ShipmentCreate, ShipmentRead, ShipmentStatus, ShipmentUpdate  # noqa: I001
 
 #Instantiate the app server
 app = FastAPI()
 
-shipments = {
-    1000: {
-        "weight": .6,
-        "content": "wooden table",
-        "status": "in transit"
-    },
-    1001: {
-        "weight": 1.2,
-        "content": "ceramic vase",
-        "status": "processing"
-    },
-    1002: {
-        "weight": 3.5,
-        "content": "office chair",
-        "status": "shipped"
-    },
-    1003: {
-        "weight": .8,
-        "content": "desk lamp",
-        "status": "delivered"
-    },
-    1004: {
-        "weight": 2.1,
-        "content": "coffee machine",
-        "status": "in transit"
-    },
-    1005: {
-        "weight": .4,
-        "content": "notebook set",
-        "status": "processing"
-    },
-    1006: {
-        "weight": 5.7,
-        "content": "bookshelf",
-        "status": "shipped"
-    },
-    1007: {
-        "weight": 1.6,
-        "content": "glass cookware set",
-        "status": "in transit"
-    },
-    1008: {
-        "weight": 2.8,
-        "content": "floor mirror",
-        "status": "delivered"
-    },
-    1009: {
-        "weight": .9,
-        "content": "wireless keyboard",
-        "status": "processing"
-    }
-}
+# import the database
+from .database import shipments
+
 
 @app.get("/shipment/latest")
 def get_latest_shipment():
@@ -74,14 +25,17 @@ def get_latest_shipment():
 
 #path parameter;
 @app.get("/shipment/{id}")
-def get_shipment(id: int) -> dict[str, Any]:
+def get_shipment(id: int) -> BaseShipment:
     if id not in shipments:
-        return {"Error" : "check id, given id does not exist!"}
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Given id is not valid"
+        )
     return shipments[id]
 
 #query parameter:
-@app.get("shipment", response_model=ShipmentRead) # this response model is used to loosely validate response
-def query_shipment(id: int | None = None) -> Shipment:
+@app.get("/shipment", response_model=ShipmentRead) # this response model is used to loosely validate response
+def query_shipment(id: int | None = None) -> BaseShipment:
     # If an id is not given
     if not id:
         latest = max(shipments.keys())
@@ -102,9 +56,13 @@ def post_shipment(shipment: ShipmentCreate) -> dict[int, dict[str, Any]]:
     # Create and assign shipment a new id
     id = max(shipments.keys()) + 1
     shipments[id] = {
-        "content": shipment.content,
-        "weight": shipment.weight,
-        "status": "placed",
+        # "content": shipment.content,
+        # "weight": shipment.weight,
+        # "status": "placed",
+
+        # Using model_dump() to convert the Pydantic model to a dictionary
+        **shipment.model_dump(),
+        "status": "placed"
     }
     
     return {id: shipments[id]}
@@ -117,8 +75,7 @@ def update_shipment(id: int, body: dict[str, ShipmentStatus]) -> dict[str, Any]:
 
 #To update selected fields
 @app.patch("/", response_model=ShipmentRead)
-def patch_shipment(
-    id: int, body: ShipmentUpdate) -> dict[str, Any]:
+def patch_shipment(id: int, body: ShipmentUpdate):
 
     if id not in shipments:
         raise HTTPException(
@@ -127,7 +84,7 @@ def patch_shipment(
         )
     shipment = shipments[id]
     # Update only the fields that were provided.
-    shipment.update(body)
+    shipment.update(body.model_dump)
     # Update the database records
     shipments[id] = shipment
     # Return the result

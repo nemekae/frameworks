@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1000,
+    "weight": 0.6,
+    "content": "wooden table",
+    "status": "in transit"
+  },
+  {
+    "id": 1001,
+    "weight": 1.2,
+    "content": "ceramic vase",
+    "status": "processing"
+  },
+  {
+    "id": 1002,
+    "weight": 3.5,
+    "content": "office chair",
+    "status": "shipped"
+  },
+  {
+    "id": 1003,
+    "weight": 0.8,
+    "content": "desk lamp",
+    "status": "delivered"
+  },
+  {
+    "id": 1004,
+    "weight": 2.1,
+    "content": "coffee machine",
+    "status": "in transit"
+  },
+  {
+    "id": 1005,
+    "weight": 0.4,
+    "content": "notebook set",
+    "status": "processing"
+  },
+  {
+    "id": 1006,
+    "weight": 5.7,
+    "content": "bookshelf",
+    "status": "shipped"
+  },
+  {
+    "id": 1007,
+    "weight": 1.6,
+    "content": "glass cookware set",
+    "status": "in transit"
+  },
+  {
+    "id": 1008,
+    "weight": 2.8,
+    "content": "floor mirror",
+    "status": "delivered"
+  },
+  {
+    "id": 1009,
+    "weight": 0.9,
+    "content": "wireless keyboard",
+    "status": "processing"
+  }
+]
